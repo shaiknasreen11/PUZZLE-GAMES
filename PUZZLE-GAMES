@@ -1,0 +1,81 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define SIZE 3
+
+int puzzle[SIZE][SIZE] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 0}
+};
+
+int emptyRow = 2, emptyCol = 2;
+
+// Display puzzle
+void display() {
+    printf("\nPuzzle State:\n");
+    for(int i = 0; i < SIZE; i++) {
+        for(int j = 0; j < SIZE; j++) {
+            if(puzzle[i][j] == 0)
+                printf("   ");
+            else
+                printf("%2d ", puzzle[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// Swap tiles
+void swap(int r, int c) {
+    puzzle[emptyRow][emptyCol] = puzzle[r][c];
+    puzzle[r][c] = 0;
+    emptyRow = r;
+    emptyCol = c;
+}
+
+// Move tile
+void moveTile(char direction) {
+    if(direction == 'w' && emptyRow < SIZE-1)
+        swap(emptyRow+1, emptyCol);
+    else if(direction == 's' && emptyRow > 0)
+        swap(emptyRow-1, emptyCol);
+    else if(direction == 'a' && emptyCol < SIZE-1)
+        swap(emptyRow, emptyCol+1);
+    else if(direction == 'd' && emptyCol > 0)
+        swap(emptyRow, emptyCol-1);
+    else
+        printf("Invalid move!\n");
+}
+
+// Check solved
+int isSolved() {
+    int count = 1;
+    for(int i = 0; i < SIZE; i++) {
+        for(int j = 0; j < SIZE; j++) {
+            if(i == SIZE-1 && j == SIZE-1)
+                return puzzle[i][j] == 0;
+            if(puzzle[i][j] != count++)
+                return 0;
+        }
+    }
+    return 1;
+}
+
+int main() {
+    char input;
+
+    printf("=== Sliding Puzzle Game ===\n");
+    printf("Use W (up), S (down), A (left), D (right)\n");
+
+    while(!isSolved()) {
+        display();
+        printf("Enter move: ");
+        scanf(" %c", &input);
+        moveTile(input);
+    }
+
+    display();
+    printf("\nPuzzle Solved!\n");
+
+    return 0;
+}
